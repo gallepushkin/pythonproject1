@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exhale student planner</title>
+<meta name="claude:search" content="Exhale is a student planner that gathers course tasks from a simulated Moodle export into one ranked to-do list. Students see reminders for overdue and upcoming work, a time-to-start nudge for big tasks, and a week-by-week workload chart that warns about overloaded weeks. The interface is in Hebrew, right to left, with each course drawn as a coloured line like a transit map. Students can set their own free hours a day and switch on an exam-period mode. Also a to-do app, study planner, workload tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Exhale</h1>
+    <p><span id="today"></span> · <span id="sync"></span></p>
+  </div>
+  <nav aria-label="מסכים">
+    <a href="#today">היום</a>
+    <a href="#todo">משימות</a>
+    <a href="#weeks">שבועות</a>
+    <a href="#add">הוספת משימה</a>
+  </nav>
+  <div class="tools">
+    <label class="pace" for="pace">שעות פנויות ביום <input id="pace" type="number" min="0.5" max="12" step="0.5" value="2.5"></label>
+    <button id="examBtn" class="ghost switch" data-action="toggleExamMode" aria-pressed="false">תקופת מבחנים: כבוי</button>
+    <button class="ghost" data-action="sync">סנכרון עם Moodle</button>
+    <button class="ghost" data-action="reset">איפוס הדגמה</button>
+  </div>
+</header>
+<div class="lines" aria-hidden="true"><i style="--c:#e6261f"></i><i style="--c:#0a5cff"></i><i style="--c:#ffb400"></i><i style="--c:#00a05a"></i><i style="--c:#8a3ffc"></i><i style="--c:#0ab3c9"></i></div>
+
+<main id="main"><p class="band">טוענים את המשימות שלכם…</p></main>
+
+<footer class="band foot">
+  <p>נתוני הדגמה: קורסים ומשימות מומצאים, שנוצרו במחברת הפייתון שלנו כך שייראו כמו ייצוא מ-Moodle. הסימונים והמשימות שהוספתם נשמרים בדפדפן הזה בלבד.</p>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+task_id,course_id,title,type,weight_pct,est_hours,importance,due,start_by
+T001,ENTRE,Venture milestone 1,assignment,8,8.0,27,2026-12-20T23:59,2026-12-16
+T002,STATS,Chapter 2 reading,reading,0,2.0,5,2026-12-29T23:59,2026-12-28
+T003,MICRO,Quiz 1,quiz,3,1.0,11,2027-01-09T23:59,2027-01-08
+T004,RESEARCH,Research proposal part 3,assignment,10,7.0,28,2027-01-13T23:59,2027-01-10
+T005,STATS,Final exam,exam,60,21.0,94,2027-01-16T23:59,2027-01-07
+T006,RESEARCH,Article 4 reading,reading,0,4.0,8,2027-01-20T23:59,2027-01-18
+T007,PY,Lesson quiz 3,quiz,2,3.0,12,2027-01-21T23:59,2027-01-19
+T008,PY,Think Python ch. 3,reading,0,1.0,4,2027-01-22T23:59,2027-01-21
+T009,MATH,Exercise set 2,assignment,2,4.0,17,2027-01-24T23:59,2027-01-22
+T010,MATH,Online quiz 3,quiz,2,1.0,10,2027-01-25T23:59,2027-01-24
+T011,PY,Lesson quiz 4,quiz,2,1.0,10,2027-01-26T23:59,2027-01-25
+T012,STATS,Homework 1,assignment,2,3.0,16,2027-01-26T23:59,2027-01-24
+T013,RESEARCH,Article 1 reading,reading,0,1.0,4,2027-02-02T23:59,2027-02-01
+T014,MICRO,Problem set 2,assignment,2,4.0,17,2027-02-02T23:59,2027-01-31
+T015,STATS,Chapter 1 reading,reading,0,1.0,4,2027-02-03T23:59,2027-02-02
+T016,PY,Think Python ch. 1,reading,0,1.0,4,2027-02-04T23:59,2027-02-03
+T017,ENTRE,Prototype demo,project,25,26.0,69,2027-02-04T23:59,2027-01-24
+T018,PY,Lesson quiz 5,quiz,2,3.0,12,2027-02-05T23:59,2027-02-03
+T019,MATH,Online quiz 4,quiz,2,1.0,10,2027-02-08T23:59,2027-02-07
+T020,MICRO,Quiz 5,quiz,3,1.0,11,2027-02-09T23:59,2027-02-08
+T021,MICRO,Quiz 2,quiz,3,4.0,14,2027-02-11T23:59,2027-02-09
+T022,MATH,Online quiz 5,quiz,2,1.0,10,2027-02-13T23:59,2027-02-12
+T023,PY,Final MVP project,project,20,26.0,65,2027-02-15T23:59,2027-02-04
+T024,RESEARCH,Research proposal part 4,assignment,10,5.0,25,2027-02-22T23:59,2027-02-20
+T025,STATS,Homework 3,assignment,2,6.0,20,2027-02-23T23:59,2027-02-20
+T026,ENTRE,Venture milestone 3,assignment,8,6.0,25,2027-02-25T23:59,2027-02-22
+T027,MATH,Online quiz 1,quiz,2,1.0,10,2027-02-26T23:59,2027-02-25
+T028,PY,Think Python ch. 2,reading,0,1.0,4,2027-02-27T23:59,2027-02-26
+T029,RESEARCH,Article 3 reading,reading,0,1.0,4,2027-02-28T23:59,2027-02-27
+T030,ENTRE,Venture milestone 4,assignment,8,6.0,25,2027-03-01T23:59,2027-02-26
+T031,MICRO,Quiz 4,quiz,3,4.0,14,2027-03-02T23:59,2027-02-28
+T032,MICRO,Quiz 3,quiz,3,4.0,14,2027-03-04T23:59,2027-03-02
+T033,MATH,Midterm,exam,25,13.0,55,2027-03-05T23:59,2027-02-27
+T034,PY,Lesson quiz 1,quiz,2,1.0,10,2027-03-05T23:59,2027-03-04
+T035,MATH,Online quiz 2,quiz,2,1.0,10,2027-03-06T23:59,2027-03-05
+T036,MATH,Exercise set 1,assignment,2,6.0,20,2027-03-06T23:59,2027-03-03
+T037,MICRO,Problem set 1,assignment,2,5.0,18,2027-03-08T23:59,2027-03-06
+T038,ENTRE,Venture milestone 5,assignment,8,7.0,26,2027-03-08T23:59,2027-03-05
+T039,ENTRE,Venture milestone 2,assignment,8,8.0,27,2027-03-09T23:59,2027-03-05
+T040,STATS,Homework 4,assignment,2,5.0,18,2027-03-13T23:59,2027-03-11
+T041,RESEARCH,Article 2 reading,reading,0,3.0,6,2027-03-14T23:59,2027-03-12
+T042,RESEARCH,Article 5 reading,reading,0,2.0,5,2027-03-14T23:59,2027-03-13
+T043,RESEARCH,Research proposal part 5,assignment,10,5.0,25,2027-03-14T23:59,2027-03-12
+T044,MICRO,Midterm exam,exam,30,14.0,61,2027-03-14T23:59,2027-03-08
+T045,RESEARCH,Research proposal part 1,assignment,10,6.0,26,2027-03-15T23:59,2027-03-12
+T046,STATS,Chapter 4 reading,reading,0,3.0,6,2027-03-16T23:59,2027-03-14
+T047,MICRO,Problem set 3,assignment,2,3.0,16,2027-03-16T23:59,2027-03-14
+T048,STATS,Chapter 3 reading,reading,0,1.0,4,2027-03-19T23:59,2027-03-18
+T049,RESEARCH,Research proposal part 2,assignment,10,6.0,26,2027-03-20T23:59,2027-03-17
+T050,STATS,Homework 2,assignment,2,6.0,20,2027-03-23T23:59,2027-03-20
+T051,PY,Lesson quiz 2,quiz,2,1.0,10,2027-03-27T23:59,2027-03-26
+T052,MATH,Exercise set 3,assignment,2,5.0,18,2027-03-28T23:59,2027-03-26
