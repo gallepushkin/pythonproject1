@@ -293,6 +293,7 @@ async function start() {
   track("app_open");
   render();
   // the send finishes after the first draw: update the footer once it has
-  setTimeout(() => view.status(model.log.rows.length, model.sharing), 1500);
+  model.onSharing = () => view.status(model.log.rows.length, model.sharing);
+  view.status(model.log.rows.length, model.sharing);
 }
 start();

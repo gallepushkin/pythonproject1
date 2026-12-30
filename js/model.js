@@ -144,6 +144,7 @@ export const model = {
     } catch {
       this.sharing = "failed";   // kept in the browser; sent again next time
     }
+    if (this.onSharing) this.onSharing();
   },
 
   // The collected data as CSV text, for the "export" button.
