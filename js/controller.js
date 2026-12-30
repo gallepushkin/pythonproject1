@@ -189,13 +189,42 @@ function render() {
     weeks: weeklyLoad(),
     overload: nextOverload(),
     lastSync: model.lastSync,
+    checkin: model.todaysCheckin(),
+    logCount: model.log.rows.length,
+    sharing: model.sharing,
     limits: limits(),
   });
 }
 
+// ---------- Data collection ----------
+// Every check-in and action is saved with the context it happened in:
+// this week's open hours, the load level, the student's pace and exam mode.
+function track(action, task = null, value = "") {
+  const w = thisWeek();
+  model.record({
+    action, value,
+    task_id: task?.id ?? "", course_id: task?.course ?? "", task_type: task?.type ?? "", task_hours: task?.hours ?? "",
+    week_hours: w.open, week_level: w.level, pace: pace(), exam_mode: model.settings.examMode ? 1 : 0,
+  });
+}
+
 const actions = {
+  // Daily check-in: "how overloaded do you feel this week?" 1 (calm) to 5 (about to collapse).
+  checkin(value) {
+    const v = Math.min(5, Math.max(1, Math.round(+value)));
+    track("checkin", null, v);
+    view.toast("תודה! התשובה נשמרה.");
+    render();
+  },
+
+  exportData() {
+    view.download("exhale_my_data.csv", model.logCSV());
+  },
+
   toggleDone(id) {
+    const task = model.tasks.find(t => t.id === id);
     model.setDone(id, !model.isDone(id));
+    track(model.isDone(id) ? "task_done" : "task_undone", task);
     view.toast(model.isDone(id) ? "סומן כבוצע. יש לכם פחות עבודה השבוע." : "הוחזר לרשימה.");
     render();
   },
@@ -203,13 +232,16 @@ const actions = {
 
   setPace(value) {
     const v = Math.min(12, Math.max(0.5, +value || 2.5));
+    if (v === pace()) { render(); return; }
     model.saveSettings({ pace: v });
+    track("pace_set", null, v);
     view.toast(`מתכננים לפי ${v} שעות פנויות ביום (${limits().overload} שעות בשבוע).`);
     render();
   },
 
   toggleExamMode() {
     model.saveSettings({ examMode: !model.settings.examMode });
+    track("exam_mode", null, model.settings.examMode ? "on" : "off");
     state.showRoutine = false;
     view.toast(model.settings.examMode ? "תקופת מבחנים: המבחנים קודם, משימות שוטפות בצד." : "תקופת מבחנים כבויה.");
     render();
@@ -235,6 +267,7 @@ const actions = {
     };
     task.startBy = startByOf(task);
     model.addTask(task);
+    track("task_added", task);
     form.reset();
     view.toast("המשימה נוספה ודורגה.");
     location.hash = "todo";
@@ -257,6 +290,9 @@ async function start() {
   view.bind(actions);
   await model.load();
   window.addEventListener("hashchange", render);
+  track("app_open");
   render();
+  // the send finishes after the first draw: update the footer once it has
+  setTimeout(() => view.status(model.log.rows.length, model.sharing), 1500);
 }
 start();

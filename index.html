@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exhale student planner</title>
-<meta name="claude:search" content="Exhale is a student planner that gathers course tasks from a simulated Moodle export into one ranked to-do list. Students see reminders for overdue and upcoming work, a time-to-start nudge for big tasks, and a week-by-week workload chart that warns about overloaded weeks. The interface is in Hebrew, right to left, with each course drawn as a coloured line like a transit map. Students can set their own free hours a day and switch on an exam-period mode. Also a to-do app, study planner, workload tracker.">
+<meta name="claude:search" content="Exhale is a student planner that gathers course tasks from a simulated Moodle export into one ranked to-do list. Students see reminders for overdue and upcoming work, a time-to-start nudge for big tasks, and a week-by-week workload chart that warns about overloaded weeks. The interface is in Hebrew, right to left, with each course drawn as a coloured line like a transit map. Students can set their own free hours a day, switch on an exam-period mode, and answer a daily one-question check-in on how overloaded they feel; the anonymous answers and actions are collected for analysis and can be exported as CSV. Also a to-do app, study planner, workload tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
@@ -33,7 +33,9 @@
 <main id="main"><p class="band">טוענים את המשימות שלכם…</p></main>
 
 <footer class="band foot">
-  <p>נתוני הדגמה: קורסים ומשימות מומצאים, שנוצרו במחברת הפייתון שלנו כך שייראו כמו ייצוא מ-Moodle. הסימונים והמשימות שהוספתם נשמרים בדפדפן הזה בלבד.</p>
+  <p>נתוני הדגמה: קורסים ומשימות מומצאים, שנוצרו במחברת הפייתון שלנו כך שייראו כמו ייצוא מ-Moodle.</p>
+  <p>האפליקציה אוספת נתונים אנונימיים לצורך מחקר: תשובות לשאלת העומס, ופעולות כמו סימון משימה כבוצעה, הוספת משימה ושינוי שעות פנויות. בלי שם ובלי מייל, רק מזהה אקראי.</p>
+  <p class="datarow"><span id="dataStatus"></span> <button class="ghost" data-action="exportData">ייצוא הנתונים שלי (CSV)</button></p>
 </footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

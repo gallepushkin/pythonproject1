@@ -1,9 +1,16 @@
 // MODEL: the app's data and nothing else.
-// It loads the CSV files produced by the Python notebook (courses, tasks, weeks)
-// and keeps the student's own changes (tasks marked done, tasks added by hand)
-// in the browser's localStorage.
+// 1. Reference data: the CSV files produced by the Python notebook (courses, tasks, weeks).
+// 2. The student's own state: tasks marked done, tasks added by hand, settings (localStorage).
+// 3. Data collected from users: an anonymous event log (check-ins and actions). Every entry is kept
+//    in the browser and sent to the shared Google Sheet, which the analysis notebook reads.
+
+import { SHEET_URL } from "./config.js";
 
 const STORE_KEY = "exhale.v1";
+const LOG_KEY = "exhale.log.v1";
+// The columns of the collected data, in this order (the Sheet and the CSV export use the same ones).
+export const LOG_FIELDS = ["event_id", "user_id", "timestamp", "action", "task_id", "course_id",
+  "task_type", "task_hours", "value", "week_hours", "week_level", "pace", "exam_mode"];
 
 // Parse a simple CSV (no quoted commas in our data) into an array of objects.
 function parseCSV(text) {
@@ -38,12 +45,27 @@ function writeStore(store) {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch { /* private mode: keep in memory */ }
 }
 
+// An anonymous, random id per browser: no name, no email.
+function newId(prefix) { return prefix + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
+function readLog() {
+  try {
+    const l = JSON.parse(localStorage.getItem(LOG_KEY));
+    if (l && l.userId && Array.isArray(l.rows)) return l;
+  } catch { /* fall through */ }
+  return { userId: newId("u_"), rows: [] };
+}
+function writeLog(log) {
+  try { localStorage.setItem(LOG_KEY, JSON.stringify(log)); } catch { /* keep in memory */ }
+}
+
 export const model = {
   courses: [],
   tasks: [],          // tasks from Moodle (the notebook's tasks.csv) + tasks added by hand
   plannedWeeks: [],   // the notebook's weeks.csv: planned load per week
   store: readStore(),
+  log: readLog(),          // collected data: { userId, rows: [ {...LOG_FIELDS, sent} ] }
   lastSync: null,
+  sharing: SHEET_URL ? "pending" : "local",   // local | pending | sent | failed
 
   // "Sync with Moodle": in this MVP, Moodle is simulated by the notebook's export.
   async load() {
@@ -89,6 +111,46 @@ export const model = {
   },
 
   course(id) { return this.courses.find(c => c.id === id); },
+
+  // ---------- Collected data ----------
+  get userId() { return this.log.userId; },
+
+  // Save one entry (a check-in or an action) and send it to the shared Sheet.
+  record(row) {
+    const entry = { event_id: newId("e_"), user_id: this.log.userId, timestamp: new Date().toISOString(), ...row, sent: false };
+    this.log.rows.push(entry);
+    writeLog(this.log);
+    this.flush();
+    return entry;
+  },
+
+  // Today's check-in, if the student already answered today.
+  todaysCheckin() {
+    const today = new Date().toDateString();
+    return [...this.log.rows].reverse().find(r => r.action === "checkin" && new Date(r.timestamp).toDateString() === today);
+  },
+
+  // Send every entry not yet sent. The Sheet ignores an event_id it already has, so retrying is safe.
+  async flush() {
+    if (!SHEET_URL) { this.sharing = "local"; return; }
+    const unsent = this.log.rows.filter(r => !r.sent);
+    if (!unsent.length) { this.sharing = "sent"; return; }
+    try {
+      const body = JSON.stringify(unsent.map(r => Object.fromEntries(LOG_FIELDS.map(f => [f, r[f] ?? ""]))));
+      await fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body });
+      unsent.forEach(r => { r.sent = true; });
+      writeLog(this.log);
+      this.sharing = "sent";
+    } catch {
+      this.sharing = "failed";   // kept in the browser; sent again next time
+    }
+  },
+
+  // The collected data as CSV text, for the "export" button.
+  logCSV() {
+    const q = v => { const s = String(v ?? ""); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    return [LOG_FIELDS.join(","), ...this.log.rows.map(r => LOG_FIELDS.map(f => q(r[f])).join(","))].join("\n");
+  },
 };
 
 function fmt(d, withTime) {

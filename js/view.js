@@ -67,6 +67,16 @@ function upcomingBlock(d, list, heading) {
       <span class="cd">${Math.ceil((t.due - new Date()) / 864e5)}<small>ימים</small></span></li>`).join("")}</ul></div>`;
 }
 
+const STRESS = ["", "רגוע", "בסדר", "קצת לחוץ", "לחוץ", "על סף קריסה"];
+function checkinBlock(d) {
+  const done = d.checkin;
+  const btns = [1, 2, 3, 4, 5].map(n =>
+    `<button class="lvl${done && +done.value === n ? " on" : ""}" data-action="checkin" data-id="${n}" aria-pressed="${!!done && +done.value === n}"><b>${n}</b><span>${STRESS[n]}</span></button>`).join("");
+  return `<h2>איך אתם מרגישים עם העומס השבוע?</h2>
+    <p class="sub">${done ? `ענית היום: ${esc(STRESS[+done.value])}. אפשר לשנות.` : "שאלה אחת ביום. התשובות אנונימיות ועוזרות לנו לבדוק אם Exhale מוריד את הלחץ."}</p>
+    <div class="scale5">${btns}</div>`;
+}
+
 const screens = {
   today(d) {
     const w = d.week, o = d.overload;
@@ -89,6 +99,7 @@ const screens = {
         <ol class="list">${d.top.map(t => taskRow(d, t)).join("") || `<li class="empty">אין משימות פתוחות. אפשר לנשום.</li>`}</ol>
       </div>
     </section>
+    <section class="band checkin">${checkinBlock(d)}</section>
     ${o ? `<section class="alert" role="status"><b>שימו לב: השבוע של ${esc(shortFmt.format(o.week.start))} בעומס יתר (${esc(h(o.week.open))} שעות, מעל הקיבולת שלכם).</b>
       ${o.biggest ? `כדאי להתחיל את <b>${esc(titleHe(o.biggest.title))}</b> (${esc(courseName(d, o.biggest.course))}, ~${esc(h(o.biggest.hours))} שעות) לפני אותו שבוע.` : ""}</section>` : ""}
     ${d.upcomingAll.length ? `<section class="band">${upcomingBlock(d, d.upcomingAll.slice(0, 3), "מבחנים בדרך")}</section>` : ""}
@@ -186,6 +197,7 @@ export const view = {
     exam.setAttribute("aria-pressed", d.examMode);
     exam.textContent = d.examMode ? "תקופת מבחנים: פעיל" : "תקופת מבחנים: כבוי";
     document.body.classList.toggle("exam-mode", d.examMode);
+    this.status(d.logCount, d.sharing);
   },
 
   // Live load check on the Add task screen.
@@ -198,6 +210,21 @@ export const view = {
     box.textContent = p.over
       ? `שימו לב: המשימה תעלה את העומס בשבוע של ${wk} ל-${h(p.after)} שעות, מעל הקיבולת האישית שלכם (${h(p.capacity)} שעות). אפשר להוסיף אותה בכל זאת.`
       : `כרגע יש ${h(p.before)} שעות בשבוע של ${wk}. אחרי ההוספה: ${h(p.after)} מתוך ${h(p.capacity)} שעות. עדיין בתוך הקצב שלכם.`;
+  },
+
+  // Footer line: how many entries were collected and whether they reached the shared Sheet.
+  status(count, sharing) {
+    const el = document.getElementById("dataStatus");
+    if (!el) return;
+    const where = { local: "נשמרו בדפדפן הזה", pending: "נשלחים…", sent: "נשלחו לטבלה המשותפת", failed: "יישלחו בפעם הבאה" }[sharing] || "";
+    el.textContent = `${count} רשומות נאספו · ${where}`;
+  },
+
+  download(name, text) {
+    const url = URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: name });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
   },
 
   formError(msg) { document.getElementById("formError").textContent = msg; },
